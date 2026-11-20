@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentproof"
+version = "0.1.0"
+description = "Closed-Loop AI Evaluation for Autonomous Coding Agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.18", "PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+# versions verified on the real prototype run (docs/prototype_run_example.md)
+agent = ["mini-swe-agent==2.4.6", "swebench==5.0.2", "datasets"]
+
+[project.scripts]
+agentproof = "agentproof.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentproof*"]
+
+[tool.setuptools.package-data]
+"agentproof.data" = ["schema/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

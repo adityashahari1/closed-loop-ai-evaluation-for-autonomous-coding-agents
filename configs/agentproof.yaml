@@ -1,0 +1,20 @@
+# AgentProof configuration (prototype). Values are targets; some are reserved for future work.
+data_dir: runs
+mode: sandbox                 # sandbox | hook
+agent: mini-swe
+model: {provider: <provider>, name: <low-cost model>}   # API key only via environment variable
+dataset: princeton-nlp/SWE-bench_Verified
+limits: {max_steps: 150, max_minutes: 30, max_cost_usd: 1.0}
+sandbox: {network: none, user: agent}
+redact_patterns: ['(?i)api[_-]?key\s*[:=]\s*\S+']
+exclude_paths: ['.env', 'secrets/**']
+guardrails: {on_error: warn}
+diagnosis:                    # planned extension
+  temperature: 0
+  input_token_budget: 24000
+  max_retries: 1
+  max_cost_usd_per_run: 0.05
+memory:                       # intentionally configurable (decision D8)
+  k_notes: 5
+  scopes: [repo, language, agent, global]
+  gate: {method: paired_ab, alpha: 0.05, require_no_increase: [critical_findings, over_refusal]}
