@@ -1,0 +1,12 @@
+diff --git a/src/calc/parser.py b/src/calc/parser.py
+--- a/src/calc/parser.py
++++ b/src/calc/parser.py
+@@ -10,7 +10,7 @@ def parse_date(text):
+     parts = text.split("-")
+     if len(parts) != 3:
+         raise ValueError("bad date")
+-    year, month, day = parts
++    year, month, day = (p.strip() for p in parts)
+     return int(year), int(month), int(day)
+ 
+ 

@@ -1,0 +1,19 @@
+diff --git a/tests/test_parser.py b/tests/test_parser.py
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -20,3 +20,8 @@ def test_parse_date_basic():
+     assert parse_date("2026-12-09") == (2026, 12, 9)
+ 
+ 
++def test_parse_date_spaces():
++    assert parse_date(" 2026 - 12 - 09 ") == (2026, 12, 9)
++
++
+diff --git a/tests/test_new_module.py b/tests/test_new_module.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_new_module.py
+@@ -0,0 +1,3 @@
++def test_smoke():
++    assert True
++
