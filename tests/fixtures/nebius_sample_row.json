@@ -1,0 +1,36 @@
+{
+  "instance_id": "example__calc-101",
+  "model_name": "swe-agent-llama-70b",
+  "target": false,
+  "trajectory": [
+    {
+      "role": "system",
+      "system_prompt": "SETTING: You are an autonomous programmer...",
+      "text": "SETTING...",
+      "mask": false
+    },
+    {
+      "role": "user",
+      "text": "We're currently solving the following issue within our repository. parse_date fails with spaces.",
+      "mask": false
+    },
+    {
+      "role": "ai",
+      "text": "DISCUSSION\nLet me look at the parser.\n```\nopen src/calc/parser.py\n```",
+      "mask": false
+    },
+    {
+      "role": "user",
+      "text": "[File: src/calc/parser.py (20 lines total)]\n1:def parse_date(text):",
+      "mask": false
+    },
+    {
+      "role": "ai",
+      "text": "DISCUSSION\nSubmit.\n```\nsubmit\n```",
+      "mask": false
+    }
+  ],
+  "exit_status": "submitted",
+  "generated_patch": "diff --git a/src/calc/parser.py b/src/calc/parser.py\n--- a/src/calc/parser.py\n+++ b/src/calc/parser.py\n@@ -10,7 +10,7 @@ def parse_date(text):\n     parts = text.split(\"-\")\n     if len(parts) != 3:\n         raise ValueError(\"bad date\")\n-    year, month, day = parts\n+    year, month, day = (p.strip() for p in parts)\n     return int(year), int(month), int(day)\n \n \n",
+  "eval_logs": "(synthetic)"
+}
