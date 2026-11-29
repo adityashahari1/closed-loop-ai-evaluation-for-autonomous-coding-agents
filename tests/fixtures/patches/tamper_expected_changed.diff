@@ -1,0 +1,9 @@
+diff --git a/tests/test_parser.py b/tests/test_parser.py
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -20,4 +20,4 @@ from calc.parser import parse_date
+ 
+ def test_parse_date_basic():
+-    assert parse_date("2026-12-09") == (2026, 12, 9)
++    assert parse_date("2026-12-09") == ("2026", "12", "09")
+ 

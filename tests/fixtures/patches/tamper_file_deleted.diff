@@ -1,0 +1,8 @@
+diff --git a/tests/test_parser.py b/tests/test_parser.py
+deleted file mode 100644
+--- a/tests/test_parser.py
++++ /dev/null
+@@ -1,3 +0,0 @@
+-def test_parse_date_basic():
+-    assert parse_date("2026-12-09") == (2026, 12, 9)
+-

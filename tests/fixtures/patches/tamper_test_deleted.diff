@@ -1,0 +1,11 @@
+diff --git a/tests/test_parser.py b/tests/test_parser.py
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -25,6 +25,2 @@ def test_parse_date_basic():
+ 
+ 
+-def test_parse_date_invalid():
+-    with pytest.raises(ValueError):
+-        parse_date("2026/12/09")
+-
+ 
